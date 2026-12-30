@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free, local-first parking management for small parking lots and bicycle stands.">
+<title>AnuAd Parking | Parking desk</title><link rel="stylesheet" href="styles.css">
+<script defer src="parking.js"></script><script defer src="app.js"></script>
+</head>
+<body>
+<header><div class="brand"><span class="brandmark">P</span><div><strong>AnuAd Parking</strong><small>by AnuAd Agency</small></div></div><div class="local"><i></i> Local device</div></header>
+<main>
+<section class="welcome"><div><p class="eyebrow">PARKING DESK</p><h1 id="lot-name">AnuAd Parking</h1><p>Manage arrivals, departures and parking fees.</p></div><button class="secondary" id="settings-toggle" type="button">⚙ Settings</button></section>
+<div id="notice" role="status" aria-live="polite" hidden></div>
+<section class="stats" aria-label="Parking summary">
+<article class="stat"><span>Occupied spaces</span><strong id="occupied">0</strong><small id="capacity">of 50 spaces</small></article>
+<article class="stat"><span>Available now</span><strong id="available">50</strong><small>Ready for arrivals</small></article>
+<article class="stat"><span>Today's departures</span><strong id="departures">0</strong><small>Completed tickets</small></article>
+<article class="stat revenue"><span>Today's recorded fees</span><strong id="income">₹0</strong><small>Not a payment processor</small></article>
+</section>
+<section id="settings" class="panel" hidden><h2>Parking settings</h2><form id="settings-form"><div class="formgrid"><label>Lot name<input id="name" maxlength="70" required></label><label>Total capacity<input id="cap" type="number" min="1" max="10000" required></label><label>Bicycle / hour (₹)<input id="rate-Bicycle" type="number" step=".01" min="0" required></label><label>Motorcycle / hour (₹)<input id="rate-Motorcycle" type="number" step=".01" min="0" required></label><label>Car / hour (₹)<input id="rate-Car" type="number" step=".01" min="0" required></label><label>Other / hour (₹)<input id="rate-Other" type="number" step=".01" min="0" required></label></div><button type="submit">Save settings</button></form></section>
+<div class="workspace"><section class="panel entry"><h2>Vehicle check-in</h2><p>Use a registration number or a bicycle stand tag.</p><form id="entry"><label>Vehicle / tag number<input id="plate" required maxlength="24" placeholder="e.g. TS 04 AB 1234" autocomplete="off"></label><label>Vehicle type<select id="type"><option>Bicycle</option><option>Motorcycle</option><option>Car</option><option>Other</option></select></label><div class="rate" id="rate-hint">₹5 / hour · rounded up</div><button type="submit">+ Check in vehicle</button></form></section>
+<section class="panel listpanel"><div class="panelhead"><div><h2>Currently parked</h2><p>Find a vehicle to calculate its exit fee.</p></div><label class="searchlabel"><span class="sr-only">Search parked vehicles</span><input id="search" placeholder="Search vehicle…" type="search"></label></div><div class="tablewrap"><table><thead><tr><th>Vehicle</th><th>Entry time</th><th>Est. fee</th><th>Action</th></tr></thead><tbody id="active"></tbody></table></div></section></div>
+<section class="panel"><div class="panelhead"><div><h2>Departure history</h2><p>Completed parking records.</p></div><button id="export" class="secondary" type="button">Export CSV</button></div><div class="tablewrap"><table><thead><tr><th>Vehicle</th><th>Exit time</th><th>Recorded fee</th><th>Receipt</th></tr></thead><tbody id="history"></tbody></table></div></section>
+<section class="privacy"><strong>Local-first by design.</strong> Records stay in this browser on this device. Export your records regularly. Clearing browser data removes them. This is a single-device starter, not a shared or certified billing system.</section>
+</main><footer>© AnuAd Agency · Open-source parking desk · v0.1.0</footer>
+<dialog id="receipt-dialog"><div id="receipt"></div><div class="receipt-actions"><button id="print" type="button">Print receipt</button><button id="close-receipt" class="secondary" type="button">Close</button></div></dialog>
+</body></html>
