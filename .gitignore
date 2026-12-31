@@ -3,3 +3,8 @@
 *.csv
 *.log
 node_modules/
+anuad-parking-backup-*.json
+anuad-parking-recovery-*.txt
+demo-frames/
+test-results/
+playwright-report/
