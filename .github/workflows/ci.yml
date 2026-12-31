@@ -1,0 +1,37 @@
+name: Parking CI
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Unit tests
+        run: npm test
+      - name: Install browser test dependency
+        run: npm install --no-audit --no-fund
+      - name: Install Chromium browser
+        run: npx playwright install --with-deps chromium
+      - name: Desktop and mobile smoke tests
+        env:
+          CAPTURE_DEMO: '1'
+        run: npm run test:ui
+      - name: Build silent demo walkthrough
+        run: |
+          printf "file '01-start.png'\nduration 5\nfile '02-checkin.png'\nduration 5\nfile '03-receipt.png'\nduration 5\nfile '04-backup.png'\nduration 5\nfile '04-backup.png'\n" > demo-frames/frames.txt
+          ffmpeg -y -f concat -safe 0 -i demo-frames/frames.txt -vf "scale=1280:720:force_original_aspect_ratio=decrease,pad=1280:720:(ow-iw)/2:(oh-ih)/2,format=yuv420p" -r 25 -t 20 -c:v libx264 -movflags +faststart demo.mp4
+      - uses: actions/upload-artifact@v4
+        with:
+          name: parking-demo
+          path: |
+            demo-desktop.png
+            demo-telugu-mobile.png
+            demo.mp4
