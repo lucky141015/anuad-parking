@@ -1,0 +1,13 @@
+{
+  "name": "anuad-parking",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Independent local-first parking desk",
+  "license": "MIT",
+  "scripts": {
+    "test": "node --test parking.test.cjs",
+    "test:ui": "node ui.test.cjs"
+  },
+  "engines": { "node": ">=22" },
+  "devDependencies": { "playwright": "1.62.1" }
+}
