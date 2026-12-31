@@ -24,6 +24,12 @@ jobs:
         env:
           CAPTURE_DEMO: '1'
         run: npm run test:ui
+      - name: Install video encoder
+        run: |
+          if ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y -qq ffmpeg
+          fi
       - name: Build silent demo walkthrough
         run: |
           printf "file '01-start.png'\nduration 5\nfile '02-checkin.png'\nduration 5\nfile '03-receipt.png'\nduration 5\nfile '04-backup.png'\nduration 5\nfile '04-backup.png'\n" > demo-frames/frames.txt
